@@ -118,14 +118,26 @@ body.menu-open .drawer{transform:none;visibility:visible}
 .facts span{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--ink-soft)}
 .facts svg{width:15px;height:15px;color:var(--red)}
 
-.vid-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px}
-.vid-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 6px 14px}
-.vid-top .lbl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
-.vid-top .item{font-size:1.05rem;font-weight:500}
-.vid-top .badge{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#E8F3EA;color:#256B33;white-space:nowrap}
-.vid{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:#15171F}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 6px 4px;font-size:.9rem;color:var(--ink-soft)}
+.app-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:24px 24px 20px}
+.app-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.app-top .lbl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.app-top .item{font-size:1.05rem;font-weight:500}
+.app-top .item b{font-weight:600;color:var(--red)}
+.app-play{width:42px;height:42px;flex-shrink:0;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.app-play:hover{background:var(--pale)}
+.app-play svg{width:16px;height:16px}
+.app-stage{height:340px;display:flex;justify-content:center;overflow:hidden}
+.app-stage svg{height:340px;width:auto;display:block}
+.app-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.app-steps button{font:500 .82rem 'Figtree',sans-serif;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 6px;cursor:pointer;color:var(--ink-soft);transition:all .25s;display:flex;align-items:center;justify-content:center;gap:6px}
+.app-steps button i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--pale);display:grid;place-items:center;font-size:.68rem;font-weight:600}
+.app-steps button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.app-steps button.on i{background:var(--red);color:#fff}
+.app-bar{height:3px;background:var(--pale);border-radius:3px;margin:12px 0 12px;overflow:hidden}
+.app-bar span{display:block;height:100%;width:0;background:var(--red)}
+.app-cap{font-size:.95rem;color:var(--ink);min-height:3.2em}
+.app-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-soft)}
+.app-foot b{font-weight:600;color:var(--ink)}
 .scroll-cue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;z-index:2}
 .scroll-cue i{width:24px;height:38px;border:1.5px solid rgba(21,23,31,.35);border-radius:14px;position:relative}
 .scroll-cue i::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:7px;border-radius:2px;background:var(--red);transform:translateX(-50%);animation:cue 1.8s infinite}
@@ -309,6 +321,9 @@ body.framed .tools,body.menu-open .tools{display:none}
   .hdr-cta .btn{display:none}
   .hero{padding:36px 0 70px}
   .hero h1{font-size:clamp(2.7rem,13vw,3.6rem)}
+  .app-stage{height:280px}
+  .app-stage svg{height:280px}
+  .app-steps button{font-size:.74rem;padding:8px 2px}
   .ring.r1{width:460px;height:460px;right:-220px;top:-60px}
   .intro,.products,.nextgen,.how,.faq,.cta{padding:72px 0}
   .intro-sub{grid-template-columns:1fr;gap:0}
@@ -409,11 +424,35 @@ body.framed .tools,body.menu-open .tools{display:none}
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>1,000 seals per roll</span>
       </div>
     </div>
-    <div class="vid-card rv" id="video">
-      <div class="vid-top"><div><div class="lbl">Watch · Product video</div><div class="item">Steri-Tamp® IV Bag Port Seals</div></div><span class="badge">Sterile</span></div>
-      <div class="vid"><iframe src="https://drive.google.com/file/d/1ypHUjnlgJ97t33BbXc_O35YUAkFlHbW9/preview" title="Steri-Tamp IV Bag Port Seals video" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-      <div class="vid-foot"><span>See how the seal is applied to an IV bag port.</span><a class="link" href="#how">More videos &amp; IFUs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      <p class="dev-note">Video: Steri-Tamp IV Bag Port Seals.mp4 from the client Drive folder Current Steri-Tamp Video Files. Embedded with the Drive player for this mockup. On the live site Web should host the MP4 (or the HD trade-show video the client offered) in Webflow.</p>
+    <div class="app-card rv" id="apply">
+      <div class="app-top">
+        <div><div class="lbl">How to apply · IV Bag Port Seals</div><div class="item" id="appTitle"><b>Step 1</b> · Align with the base</div></div>
+        <button class="app-play" id="appPlay" aria-label="Play animation"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></button>
+      </div>
+      <div class="app-stage">
+        <svg viewBox="0 0 300 380" role="img" aria-label="Animation: applying a Steri-Tamp seal to an IV bag port">
+          <defs><linearGradient id="bagG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9EEF4"/><stop offset=".5" stop-color="#F7F9FB"/><stop offset="1" stop-color="#E4EAF1"/></linearGradient></defs>
+          <path d="M62 262 Q62 238 86 238 L214 238 Q238 238 238 262 L238 400 L62 400 Z" fill="url(#bagG)" stroke="#C6D0DB" stroke-width="1.5"/>
+          <g stroke="#C9D2DC" stroke-width="2" stroke-linecap="round"><path d="M86 292h70M86 306h96M86 320h56M86 346h84M86 360h64"/></g>
+          <rect x="186" y="200" width="14" height="40" rx="3" fill="#F3F5F8" stroke="#B7C2CE" stroke-width="1.5"/>
+          <rect x="182" y="190" width="22" height="14" rx="4" fill="#3E63B8"/>
+          <g id="sealLow"><rect x="118" y="140" width="64" height="100" rx="4" fill="#2E338F"/></g>
+          <g id="port"><rect x="139" y="152" width="22" height="88" rx="4" fill="#F3F5F8" stroke="#B7C2CE" stroke-width="1.5"/><rect x="134" y="144" width="32" height="14" rx="5" fill="#E9EDF2" stroke="#B7C2CE" stroke-width="1.5"/></g>
+          <g id="sealUp"><path id="flap" d="M118 140 L118 72 Q118 64 126 64 L138 64 L138 58 A16 16 0 1 1 162 58 L162 64 L174 64 Q182 64 182 72 L182 140 Z" fill="#2E338F"/><circle id="flapDot" cx="150" cy="47" r="7" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="2 2.5" opacity=".9"/></g>
+          <g id="twistLines" stroke="#fff" stroke-width="1.6" opacity="0"><path d="M130 160l40 22M130 180l40 22M130 200l40 22"/></g>
+          <g id="impress" fill="none" stroke="#fff" stroke-width="1.6" opacity="0"><rect x="134" y="144" width="32" height="14" rx="5"/><path d="M140 158v74M160 158v74"/></g>
+          <g id="alignG" opacity="0"><path d="M92 240h116" stroke="#ED1C24" stroke-width="1.6" stroke-dasharray="4 4"/><rect x="210" y="230" width="72" height="20" rx="10" fill="#ED1C24"/><text x="246" y="244" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-size="11" font-weight="600" fill="#fff">Port base</text></g>
+          <g id="foldG" opacity="0" fill="none" stroke="#ED1C24" stroke-width="2" stroke-linecap="round"><path d="M196 96 Q232 150 196 204"/><path d="M188 198l8 7 4-10"/></g>
+          <g id="twistG" opacity="0"><ellipse cx="150" cy="196" rx="52" ry="14" fill="none" stroke="#ED1C24" stroke-width="2" stroke-dasharray="6 5"/><path id="twistHead" d="M196 204l10-2-6 9" fill="none" stroke="#ED1C24" stroke-width="2" stroke-linecap="round"/></g>
+          <g id="airG" fill="#9FB3CC"><circle cx="150" cy="196" r="3"/><circle cx="150" cy="176" r="2.5"/><circle cx="150" cy="216" r="2.5"/><circle cx="150" cy="186" r="2"/><circle cx="150" cy="206" r="2"/></g>
+          <g id="doneG" opacity="0"><circle cx="232" cy="120" r="18" fill="#256B33"/><path d="M224 120l6 6 11-12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </svg>
+      </div>
+      <div class="app-steps" id="appSteps"><button data-s="0" class="on"><i>1</i>Align</button><button data-s="1"><i>2</i>Fold</button><button data-s="2"><i>3</i>Twist</button><button data-s="3"><i>✓</i>Done</button></div>
+      <div class="app-bar"><span id="appBar"></span></div>
+      <p class="app-cap" id="appCap">Align the back end of the seal with the base of the injection port.</p>
+      <div class="app-foot"><span>For <b>ST5112 · ST5103 · ST7103 · ST7206 · ST7400</b></span><span>Let rolls reach room temperature (20°C / 68°F) first</span></div>
+      <p class="dev-note">Steps and captions are taken word for word from the client's IFU (Steri-tamp IV Bag Port IFU, Rev I 4/2025), which matches the application shown in the IV Bag Port Seals video. Drawn in SVG and animated with plain JS: plays once when it scrolls into view, and visitors can tap a step or the play button. On product pages the same component can show the vial and syringe IFUs.</p>
     </div>
   </div>
   <a class="scroll-cue" href="#intro" aria-label="Scroll down"><i></i>Scroll</a>
@@ -662,6 +701,40 @@ body.framed .tools,body.menu-open .tools{display:none}
   st.innerHTML=st.innerHTML.split(/(\s+)/).map(w=>/\S/.test(w)?'<span class="wd'+(/Steri-Tamp|tamper-evident|USP/.test(w)?' hl':'')+'">'+w+'</span>':w).join('');
   const words=[...st.querySelectorAll('.wd')];
   function statement(){const r=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));}
+  // application animation (steps from the IFU)
+  const steps=[['Step 1','Align with the base','Align the back end of the seal with the base of the injection port.'],
+    ['Step 2','Fold over the top','Fold the seal over the top of the injection port.'],
+    ['Step 3','Compress and twist','Compress and twist around the port, squeezing all the air out between the two layers and bonding the seal to the bag port.'],
+    ['Done','Port impression visible','The impression of the injection port should be visible through the seal. Removing the top layer leaves behind an OPENED warning.']];
+  const g=id=>document.getElementById(id), cl=v=>Math.max(0,Math.min(1,v)), ez=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const sUp=g('sealUp'),sLow=g('sealLow'),flap=g('flap'),air=[...g('airG').children];
+  let P=0,cur=-1,anim=null;
+  function draw(p){P=p;const a=ez(cl(p)),b=ez(cl(p-1)),c=ez(cl(p-2)),d=ez(cl(p-3));
+    const tx=(1-a)*150,ty=(1-a)*-40,sx=1-.5*c,sy=1-2*b;
+    const base='translate('+tx+' '+ty+') translate(150 0) scale('+sx+' 1) translate(-150 0)';
+    sLow.setAttribute('transform',base);sLow.style.opacity=a;
+    sUp.setAttribute('transform',base+' translate(0 140) scale(1 '+(Math.abs(sy)<.02?.02:sy)+') translate(0 -140)');sUp.style.opacity=a;
+    flap.setAttribute('fill',sy<0?'#3A40A6':'#2E338F');
+    g('alignG').style.opacity=cl(a*3-2)*(1-cl(b*3));
+    g('foldG').style.opacity=Math.sin(Math.PI*cl(p-1));
+    g('twistG').style.opacity=Math.sin(Math.PI*cl(p-2));
+    g('twistHead').setAttribute('transform','rotate('+(c*20)+' 150 196)');
+    g('twistLines').style.opacity=c*(1-.6*d);
+    g('twistLines').setAttribute('transform','translate(150 0) scale('+sx+' 1) translate(-150 0)');
+    air.forEach((el,i)=>{const dir=i%2?1:-1;el.setAttribute('transform','translate('+(dir*(20+i*8)*c)+' 0)');el.style.opacity=Math.sin(Math.PI*c)*.9;});
+    g('impress').style.opacity=d*.95;g('impress').setAttribute('transform','translate(150 0) scale('+(.8+.2*(1-d))+' 1) translate(-150 0)');
+    g('doneG').style.opacity=d;
+    const s=Math.max(0,Math.min(3,Math.ceil(p-.001)-1));g('appBar').style.width=(p/4*100)+'%';
+    if(s!==cur){cur=s;g('appTitle').innerHTML='<b>'+steps[s][0]+'</b> · '+steps[s][1];g('appCap').textContent=steps[s][2];
+      document.querySelectorAll('#appSteps button').forEach((x,i)=>x.classList.toggle('on',i===s));}}
+  function go(to,dur){cancelAnimationFrame(anim);const from=P,t0=performance.now();
+    const tick=t=>{const k=cl((t-t0)/dur);draw(from+(to-from)*k);if(k<1)anim=requestAnimationFrame(tick);};anim=requestAnimationFrame(tick);}
+  function playAll(){cancelAnimationFrame(anim);draw(0);const t0=performance.now();
+    const tick=t=>{const e=(t-t0)/1000;const p=Math.min(4,e<.4?0:e<1.4?(e-.4):e<2.2?1:e<3.2?1+(e-2.2):e<4?2:e<5.2?2+(e-4)/1.2:e<6?3:e<7?3+(e-6):4);draw(p);if(p<4)anim=requestAnimationFrame(tick);};anim=requestAnimationFrame(tick);}
+  document.querySelectorAll('#appSteps button').forEach(b=>b.onclick=()=>{const s=+b.dataset.s;go(s+1,Math.max(350,Math.abs(s+1-P)*700));});
+  g('appPlay').onclick=playAll;
+  draw(0);
+  const aio=new IntersectionObserver(es=>{if(es[0].isIntersecting){playAll();aio.disconnect();}},{threshold:.5});aio.observe(g('apply'));
   // finder
   const ans={bag:'<b>IV Bag Port Seals</b>: one flexible seal fits a variety of port configurations. Start with ST5112 (blue) or ST5103 (red); color-coded options for chemo, hazardous drugs and paralyzing agents.',
     small:'<b>ST2103</b> (13mm, red) or <b>ST6101</b> (green). Confirm fit for your specific vial.',
