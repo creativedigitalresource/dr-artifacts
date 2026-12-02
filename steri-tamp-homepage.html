@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steri-Tamp® | Tamper-Evident Seals for IV Bags, Vials &amp; Syringes</title>
+<meta name="description" content="Flexible, cost-effective tamper-evident solutions designed for modern medication handling. Sterile IV bag port and vial seals, and non-sterile syringe seals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#ED1C24;--red-700:#C8141B;--navy:#1E2A6E;--navy-900:#141B4A;--seal-blue:#2E338F;
+  --ink:#15171F;--ink-soft:#4A4F5C;--line:#E2E4EA;--pale:#F2F3F5;--pale-2:#E9EBEF;--white:#fff;
+  --r-lg:28px;--r-md:18px;--r-sm:12px;--wrap:1240px;
+  --shadow:0 24px 50px -28px rgba(20,27,74,.35);--ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:#fff;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+h1,h2,h3{font-weight:300;line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,3.2vw,2.75rem)}
+h3{font-size:1.35rem;font-weight:400}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.eyebrow::before{content:"";width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;background:radial-gradient(circle,transparent 5px,currentColor 5.5px,currentColor 6.5px,transparent 7px);opacity:.9}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 1rem 'Figtree',sans-serif;text-decoration:none;border-radius:999px;padding:14px 24px;border:1.5px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s;white-space:nowrap}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-700)}
+.btn-ghost{border-color:rgba(21,23,31,.25);color:var(--ink)}.btn-ghost:hover{border-color:var(--ink)}
+.btn-light{background:#fff;color:var(--navy)}.btn-light:hover{background:var(--pale)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy);text-decoration:none;font-size:.98rem}
+.link svg{width:16px;height:16px;transition:transform .25s}
+.link:hover svg{transform:translateX(4px)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+.top-strip{background:var(--navy-900);color:rgba(255,255,255,.82);font-size:.8rem}
+.top-strip .wrap{display:flex;justify-content:space-between;gap:20px;padding-top:8px;padding-bottom:8px}
+.top-strip a{color:#fff;text-decoration:none;font-weight:500}
+.top-strip b{font-weight:600;color:#fff}
+header.hdr{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.hdr.scrolled{border-color:var(--line);box-shadow:0 10px 30px -24px rgba(20,27,74,.5)}
+.hdr-in{display:flex;align-items:center;gap:28px;height:78px}
+.logo img{height:30px;width:auto}
+.nav{display:flex;list-style:none;margin-left:auto;gap:2px}
+.nav>li{position:relative}
+.nav>li>a,.nav>li>button{font:500 .95rem 'Figtree',sans-serif;color:var(--ink);background:none;border:0;text-decoration:none;padding:10px 13px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .2s,color .2s;white-space:nowrap}
+.nav>li>a:hover,.nav>li>button:hover,.nav>li.open>button{background:var(--pale);color:var(--navy)}
+.nav .chev{width:10px;height:10px;transition:transform .25s}
+.nav>li.open .chev{transform:rotate(180deg)}
+.nav .new{font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:999px;padding:2px 7px}
+.mega{position:absolute;top:calc(100% + 12px);left:-20px;width:min(900px,90vw);background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:22px;display:grid;grid-template-columns:repeat(3,1fr) 1fr;gap:14px;opacity:0;visibility:hidden;transform:translateY(8px);transition:all .25s var(--ease)}
+.mega::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
+.nav>li.open .mega{opacity:1;visibility:visible;transform:none}
+.mega-col{border-radius:var(--r-md);padding:14px;text-decoration:none;transition:background .2s}
+.mega-col:hover{background:var(--pale)}
+.mega-col .mimg{height:110px;border-radius:var(--r-sm);background:var(--pale);position:relative;margin-bottom:12px;overflow:hidden}
+.mega-col .mimg img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);mix-blend-mode:multiply;object-fit:contain}
+.mega-col strong{display:block;font-weight:500;font-size:1rem}
+.mega-col small{display:block;color:var(--ink-soft);font-size:.82rem;margin:2px 0 8px}
+.mega-col .nums{display:flex;flex-wrap:wrap;gap:5px}
+.num{font:600 .7rem 'Figtree',sans-serif;letter-spacing:.03em;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--ink-soft);background:#fff;text-decoration:none}
+a.num:hover{border-color:var(--navy);color:var(--navy)}
+.mega-side{background:var(--navy);color:#fff;border-radius:var(--r-md);padding:18px;display:flex;flex-direction:column;gap:10px}
+.mega-side a{color:#fff;text-decoration:none;font-size:.92rem;display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.mega-side a:last-child{border:0}
+.mega-side .t{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.hdr-cta{display:flex;align-items:center;gap:10px}
+.hdr-cta .btn{padding:11px 20px;font-size:.92rem}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;position:relative}
+.burger span{position:absolute;left:14px;right:14px;height:1.6px;background:var(--ink);transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:27px}
+body.menu-open .burger span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+.drawer{position:fixed;inset:0;top:0;z-index:90;background:#fff;padding:110px 22px 120px;overflow-y:auto;transform:translateY(-100%);transition:transform .45s var(--ease);visibility:hidden}
+body.menu-open .drawer{transform:none;visibility:visible}
+.drawer .search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:12px 18px;margin-bottom:18px;color:var(--ink-soft);font-size:.95rem}
+.drawer .search input{border:0;outline:0;font:inherit;flex:1;color:var(--ink)}
+.dcat{border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:10px;overflow:hidden}
+.dcat summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 14px;cursor:pointer}
+.dcat summary::-webkit-details-marker{display:none}
+.dcat summary img{width:52px;height:52px;object-fit:contain;mix-blend-mode:multiply;background:var(--pale);border-radius:10px}
+.dcat summary span{flex:1;font-weight:500}
+.dcat summary small{display:block;font-weight:400;color:var(--ink-soft);font-size:.8rem}
+.dcat summary i{width:28px;height:28px;border-radius:50%;background:var(--pale);display:grid;place-items:center;font-style:normal;transition:transform .3s}
+.dcat[open] summary i{transform:rotate(45deg)}
+.dcat .ditems{padding:4px 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dcat .ditems a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:.86rem;border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.dcat .ditems a b{font-weight:600}
+.dcat .ditems .all{grid-column:1/-1;justify-content:center;background:var(--navy);color:#fff;border-color:var(--navy)}
+.dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.dlinks{margin-top:18px;border-top:1px solid var(--line)}
+.dlinks a{display:flex;justify-content:space-between;align-items:center;padding:15px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.05rem}
+.mbar{display:none}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,var(--pale) 100%);padding:64px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative;z-index:1}
+.ring{position:absolute;border-radius:50%;border:1.5px solid rgba(237,28,36,.18);pointer-events:none}
+.ring::after{content:"";position:absolute;inset:9%;border-radius:50%;border:2px dashed rgba(237,28,36,.16)}
+.ring.r1{width:760px;height:760px;right:-200px;top:-150px;animation:spin 120s linear infinite}
+.ring.r2{width:280px;height:280px;left:-120px;bottom:-110px;animation:spin 90s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(3rem,7.2vw,6.4rem);font-weight:300;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;margin:18px 0 22px}
+.hero h1 .w{display:block;overflow:hidden}
+.hero h1 .w span{display:inline-block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.hero h1 .w:nth-child(2) span{animation-delay:.12s}
+.hero h1 .w:nth-child(3) span{animation-delay:.24s;color:var(--red)}
+@keyframes up{to{transform:none}}
+.hero .lede{font-size:clamp(1.1rem,1.5vw,1.3rem);color:var(--ink-soft);max-width:34ch;margin-bottom:30px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--ink-soft)}
+.facts svg{width:15px;height:15px;color:var(--red)}
+
+.peel-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:26px 26px 22px;position:relative}
+.peel-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.peel-top .lbl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.peel-top .item{font-size:1.05rem;font-weight:500}
+.peel-top .item b{font-weight:600}
+.peel-top .badge{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#E8F3EA;color:#256B33;white-space:nowrap}
+.peel-stage{display:grid;place-items:center;height:400px;position:relative;cursor:grab;touch-action:none;user-select:none}
+.peel-stage:active{cursor:grabbing}
+.peel-stage svg{height:370px;width:auto;display:block;overflow:visible;filter:drop-shadow(0 18px 24px rgba(20,27,74,.18))}
+.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:2px;white-space:nowrap;font-size:.78rem;color:var(--ink-soft);display:flex;align-items:center;gap:6px;background:var(--pale);border-radius:999px;padding:6px 12px;transition:opacity .4s}
+.hint.gone{opacity:0}
+.swatches{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
+.sw:hover{transform:scale(1.08)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.sw .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.72rem;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.sw:hover .tip{opacity:1}
+.range{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:.8rem;color:var(--ink-soft)}
+.range input{flex:1;accent-color:var(--red)}
+.scroll-cue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;z-index:2}
+.scroll-cue i{width:24px;height:38px;border:1.5px solid rgba(21,23,31,.35);border-radius:14px;position:relative}
+.scroll-cue i::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:7px;border-radius:2px;background:var(--red);transform:translateX(-50%);animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+.intro{padding:110px 0 90px}
+.intro-grid{display:grid;grid-template-columns:.32fr 1fr;gap:50px}
+.statement{font-size:clamp(1.5rem,2.6vw,2.15rem);font-weight:300;line-height:1.35;letter-spacing:-.01em}
+.statement .wd{color:rgba(21,23,31,.16);transition:color .4s}
+.statement .wd.on{color:var(--ink)}
+.statement .wd.hl.on{color:var(--red)}
+.intro-sub{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:40px;color:var(--ink-soft)}
+.intro-sub p{border-top:1px solid var(--line);padding-top:18px}
+
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:#fff}
+.mq{display:flex;gap:46px;width:max-content;animation:mq 40s linear infinite;font-size:1.05rem;color:var(--ink-soft)}
+.marquee:hover .mq{animation-play-state:paused}
+.mq span{display:inline-flex;align-items:center;gap:46px;white-space:nowrap}
+.mq span::after{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--red);background:radial-gradient(circle,var(--red) 2px,transparent 2.5px)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.products{padding:100px 0 110px;background:var(--pale)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:40px}
+.sec-head h2{margin-top:12px}
+.sec-head p{max-width:46ch;color:var(--ink-soft)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{background:#fff;border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;border:1px solid transparent;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s}
+.tile:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--line)}
+.tile-img{position:relative;aspect-ratio:5/3.6;background:#fff;overflow:hidden}
+.tile-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;transition:opacity .5s,transform .8s var(--ease)}
+.tile-img img.alt{opacity:0}
+.tile:hover .tile-img img.main{opacity:0;transform:scale(1.04)}
+.tile:hover .tile-img img.alt{opacity:1}
+.tag{position:absolute;top:14px;left:14px;z-index:1;font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#E8F3EA;color:#256B33}
+.tag.ns{background:#FDECEC;color:#A3141A}
+.tile-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1;border-top:1px solid var(--line)}
+.tile-body h3{margin-bottom:6px}
+.tile-body p{color:var(--ink-soft);font-size:.98rem;margin-bottom:16px}
+.items{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.items .it{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 6px;color:var(--ink-soft);position:relative}
+.items .it .dot{width:10px;height:10px}
+.items .it .tip{position:absolute;bottom:calc(100% + 8px);left:0;background:var(--ink);color:#fff;font-weight:500;font-size:.72rem;padding:5px 9px;border-radius:7px;white-space:nowrap;opacity:0;transform:translateY(4px);pointer-events:none;transition:all .2s;z-index:3}
+.items .it:hover .tip{opacity:1;transform:none}
+.tile-body .link{margin-top:auto}
+.finder{margin-top:20px;background:#fff;border-radius:var(--r-lg);padding:22px 26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.finder strong{font-weight:500;font-size:1.05rem}
+.finder .opts{display:flex;gap:8px;flex-wrap:wrap}
+.finder button{font:500 .9rem 'Figtree',sans-serif;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;transition:all .2s}
+.finder button[aria-pressed="true"],.finder button:hover{border-color:var(--navy);background:var(--navy);color:#fff}
+.finder .ans{flex:1;min-width:240px;color:var(--ink-soft);font-size:.95rem}
+.finder .ans b{color:var(--ink);font-weight:600}
+
+.nextgen{background:var(--navy-900);color:#fff;padding:110px 0;position:relative;overflow:hidden}
+.nextgen .eyebrow{color:#FF8A8F}
+.ng-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.ng-copy h2{text-transform:uppercase;letter-spacing:.01em;margin:14px 0 20px}
+.ng-copy h2 em{font-style:normal;color:#FF8A8F}
+.ng-copy p{color:rgba(255,255,255,.78);margin-bottom:14px;max-width:52ch}
+.ng-year{display:inline-flex;align-items:center;gap:10px;margin-bottom:6px;font-size:.8rem;color:rgba(255,255,255,.7)}
+.ng-year b{font-size:2.6rem;font-weight:300;color:#fff;line-height:1}
+.ng-list{list-style:none;margin:26px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ng-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);font-size:.95rem;cursor:default;transition:background .25s,border-color .25s}
+.ng-list li .n{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:.72rem;font-weight:600;border:1px solid rgba(255,255,255,.4)}
+.ng-list li.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}
+.ng-list li.on .n{background:var(--red);border-color:var(--red)}
+.ng-visual{position:relative;background:#fff;border-radius:var(--r-lg);aspect-ratio:1/1;overflow:hidden}
+.ng-visual img{position:absolute;left:0;top:4%;width:100%;height:80%;object-fit:contain}
+.hot{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;border:3px solid #fff;font:600 .78rem 'Figtree',sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px rgba(20,27,74,.3);transition:transform .2s}
+.hot::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--red);opacity:0;animation:pulse 2.4s infinite}
+.hot.on,.hot:hover{transform:translate(-50%,-50%) scale(1.15)}
+@keyframes pulse{0%{opacity:.7;transform:scale(.7)}100%{opacity:0;transform:scale(1.5)}}
+.hot-pop{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:calc(100% - 44px);background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px;font-size:.92rem;display:flex;gap:12px;align-items:center}
+.hot-pop b{color:#FF8A8F;font-weight:600}
+.ng-quote{display:flex;align-items:center;gap:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:22px;margin-top:6px;font-size:.95rem;color:rgba(255,255,255,.75)}
+.ng-quote svg{width:34px;height:34px;flex-shrink:0;color:#FF8A8F}
+
+.how{padding:100px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;position:relative;overflow:hidden}
+.step .vis{height:170px;border-radius:var(--r-md);background:var(--pale);margin-bottom:20px;display:grid;place-items:center;overflow:hidden;position:relative}
+.step .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.step .k{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.step h3{margin:6px 0 8px}
+.step p{color:var(--ink-soft);font-size:.97rem}
+.opened{font-weight:700;letter-spacing:.12em;color:var(--red);font-size:1.6rem;border:2px dashed var(--red);border-radius:12px;padding:10px 18px;transform:rotate(-8deg);background:#fff}
+
+.faq{padding:100px 0;background:var(--pale)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.faq-side p{color:var(--ink-soft);margin:16px 0 24px}
+.qa{border-bottom:1px solid #D9DCE3}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;background:none;border:0;font:400 1.12rem 'Figtree',sans-serif;color:var(--ink);padding:22px 0;cursor:pointer}
+.qa button i{width:38px;height:38px;flex-shrink:0;border-radius:50%;background:#fff;border:1px solid #D9DCE3;display:grid;place-items:center;transition:transform .35s var(--ease),background .25s}
+.qa button i svg{width:14px;height:14px}
+.qa.open button i{transform:rotate(180deg);background:var(--ink);color:#fff;border-color:var(--ink)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 60px 24px 0;color:var(--ink-soft)}
+.qa .ans a{color:var(--navy);font-weight:600}
+
+.cta{padding:100px 0}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cta-card{border-radius:var(--r-lg);padding:40px}
+.cta-card.order{background:var(--pale)}
+.cta-card.order h2{margin:12px 0 14px}
+.cta-card.order p{color:var(--ink-soft);margin-bottom:22px}
+.whole{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.whole div{background:#fff;border-radius:14px;padding:16px;text-align:center;font-weight:500}
+.whole div small{display:block;font-weight:400;color:var(--ink-soft);font-size:.78rem}
+.dist{font-size:.92rem;color:var(--ink-soft);margin-bottom:26px}
+.cta-card.samples{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.cta-card.samples .eyebrow{color:#fff}
+.cta-card.samples h2{margin:12px 0 10px}
+.cta-card.samples>p{color:rgba(255,255,255,.88);margin-bottom:22px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.form input,.form select{font:400 .98rem 'Figtree',sans-serif;border:0;border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.96);color:var(--ink);width:100%}
+.form .full{grid-column:1/-1}
+.form .chk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.form .chk label{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-size:.88rem;cursor:pointer}
+.form .chk input{width:auto;accent-color:#fff}
+.form .btn{justify-content:center;background:var(--ink);color:#fff}
+.form .btn:hover{background:#000}
+.cta-card.samples .ring{border-color:rgba(255,255,255,.22);width:360px;height:360px;right:-120px;top:-120px;animation:spin 80s linear infinite}
+.cta-card.samples .ring::after{border-color:rgba(255,255,255,.2)}
+.sent{display:none;grid-column:1/-1;background:#fff;color:var(--ink);border-radius:12px;padding:14px 16px;font-size:.95rem}
+
+footer{background:var(--navy-900);color:rgba(255,255,255,.75);padding:80px 0 34px;font-size:.95rem}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.12)}
+.f-logo{height:28px;width:auto;filter:brightness(0) invert(1);margin-bottom:18px}
+.f-brand p{max-width:34ch;margin-bottom:22px}
+.gsa{display:inline-flex;flex-direction:column;gap:2px;border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 16px}
+.gsa small{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.gsa b{color:#fff;font-weight:600;letter-spacing:.04em}
+footer h4{font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:9px}
+footer ul a{text-decoration:none;transition:color .2s}
+footer ul a:hover{color:#fff}
+footer ul .sub{font-size:.85rem;color:rgba(255,255,255,.55)}
+.f-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:26px;font-size:.84rem}
+.allied{display:flex;align-items:center;gap:12px}
+.allied span{background:#fff;border-radius:8px;padding:5px 8px;display:inline-flex}
+.allied img{height:26px;width:auto}
+.f-bottom nav{display:flex;gap:18px}
+.f-bottom nav a{text-decoration:none}
+
+.tools{position:fixed;left:18px;bottom:18px;z-index:120;display:flex;gap:8px}
+.tools button{font:500 .8rem 'Figtree',sans-serif;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 14px;cursor:pointer;box-shadow:var(--shadow)}
+.tools button[aria-pressed="true"]{background:var(--red)}
+.dev-note{display:none}
+body.notes .dev-note{display:block;margin-top:14px;background:#FFF7DB;color:#5C4500;border:1px dashed #C9A43A;border-radius:10px;padding:10px 14px;font-size:.85rem;line-height:1.5}
+body.notes .dev-note::before{content:"DESIGN NOTE · ";font-weight:700;letter-spacing:.06em}
+.phone-modal{position:fixed;inset:0;z-index:200;background:rgba(20,27,74,.55);backdrop-filter:blur(6px);display:none;place-items:center}
+.phone-modal.show{display:grid}
+.phone{width:400px;height:min(860px,92vh);border-radius:46px;background:#111;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.4);position:relative}
+.phone iframe{width:100%;height:100%;border:0;border-radius:36px;background:#fff}
+.phone-close{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:1.1rem}
+body.framed .tools,body.menu-open .tools{display:none}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .w span{transform:none}}
+
+@media (max-width:1180px){
+  .nav,.hdr-cta .phone-link{display:none}
+  .burger{display:block}
+  .hdr-cta{margin-left:0}
+}
+@media (max-width:980px){
+  .hero-grid,.intro-grid,.ng-grid,.faq-grid,.cta-grid{grid-template-columns:1fr}
+  .hero-grid{gap:36px}
+  .tiles,.steps{grid-template-columns:1fr 1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .intro-grid{gap:18px}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .top-strip .gsa-s{display:none}
+  .top-strip .wrap{justify-content:center}
+  .hdr-in{height:66px;gap:12px}
+  .logo img{height:22px}
+  .hdr-cta .btn{display:none}
+  .hero{padding:36px 0 70px}
+  .hero h1{font-size:clamp(2.7rem,13vw,3.6rem)}
+  .peel-stage{height:300px}
+  .peel-stage svg{height:276px}
+  .ring.r1{width:460px;height:460px;right:-220px;top:-60px}
+  .intro,.products,.nextgen,.how,.faq,.cta{padding:72px 0}
+  .intro-sub{grid-template-columns:1fr;gap:0}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:26px}
+  .tiles,.steps{grid-template-columns:1fr}
+  .tiles{gap:14px}
+  .tile{display:grid;grid-template-columns:118px 1fr}
+  .tile-img{aspect-ratio:auto;border-right:1px solid var(--line)}
+  .tile-img img{padding:4px;transform:scale(1.3)}
+  .tile:hover .tile-img img.main{transform:scale(1.3)}
+  .tile-body{border-top:0;padding:16px 16px 18px}
+  .tile-body h3{font-size:1.12rem}
+  .tile-body p{font-size:.9rem;margin-bottom:10px}
+  .items{margin-bottom:12px}
+  .tag{top:8px;left:8px;font-size:.58rem;padding:3px 7px}
+  .finder{padding:18px}
+  .ng-list{grid-template-columns:1fr}
+  .cta-card{padding:28px 22px}
+  .whole{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .whole div{padding:12px 6px;font-size:.88rem}
+  .form{grid-template-columns:1fr}
+  .qa .ans p{padding-right:0}
+  .f-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .f-brand{grid-column:1/-1}
+  .f-bottom{flex-direction:column;align-items:flex-start;padding-bottom:70px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:95;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:var(--shadow);transform:translateY(140%);transition:transform .4s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:500;font-size:.92rem;border-radius:999px;padding:12px}
+  .mbar a.s{background:var(--red);color:#fff}
+  .tools{bottom:82px;left:12px}
+  .tools #mobBtn{display:none}
+  .tools button{padding:8px 12px;font-size:.74rem}
+  .scroll-cue{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="top-strip"><div class="wrap">
+  <span class="gsa-s">VA GSA Contract #: <b>36F79726D0191</b></span>
+  <span>Wholesaler inquiries: <a href="tel:5615088060">(561) 508-8060</a></span>
+</div></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top" aria-label="Steri-Tamp home"><img src="images/steri-tamp-steri-tamp-logo.png" alt="Steri-Tamp®"></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li data-mega><button aria-expanded="false">Products <svg class="chev" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+          <div class="mega">
+            <a class="mega-col" href="#products"><div class="mimg"><img src="images/steri-tamp-ST5112_2.jpg" alt=""></div><strong>IV Bag Port Seals</strong><small>Sterile · 6 items</small><div class="nums"><span class="num">ST5112</span><span class="num">ST5103</span><span class="num">ST7103</span><span class="num">ST7400</span><span class="num">ST7206</span><span class="num">ST6101</span></div></a>
+            <a class="mega-col" href="#products"><div class="mimg"><img src="images/steri-tamp-ST900901_2.jpg" alt=""></div><strong>Vial Seals</strong><small>Sterile · 3 sizes</small><div class="nums"><span class="num">ST2103</span><span class="num">ST900901</span><span class="num">ST1102</span></div></a>
+            <a class="mega-col" href="#products"><div class="mimg"><img src="images/steri-tamp-ST4112_2.jpg" alt=""></div><strong>Syringe Seals</strong><small>Non-sterile · 2 styles</small><div class="nums"><span class="num">ST4103</span><span class="num">ST4112</span></div></a>
+            <div class="mega-side"><span class="t">Resources</span><a href="#nextgen">Next Gen sterile seals <span>→</span></a><a href="#how">Instructions for Use <span>→</span></a><a href="#faq">Sterility &amp; documentation <span>→</span></a><a href="#samples">Request samples <span>→</span></a></div>
+          </div></li>
+        <li><a href="#nextgen">Next Gen <span class="new">New</span></a></li>
+        <li><a href="#how">Training &amp; Application</a></li>
+        <li><a href="#order">U.S. Order Info</a></li>
+        <li><a href="#order">International</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="hdr-cta">
+      <a class="btn btn-red" href="#samples">Request Samples</a>
+    </div>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Search item # (e.g. ST5112)" aria-label="Search item number"></label>
+  <details class="dcat" open><summary><img src="images/steri-tamp-ST5112_2.jpg" alt=""><span>IV Bag Port Seals<small>Sterile · 6 items</small></span><i>+</i></summary>
+    <div class="ditems"><a href="#products"><span class="dot" style="background:#2E338F"></span><b>ST5112</b>Blue</a><a href="#products"><span class="dot" style="background:#D9343A"></span><b>ST5103</b>Red</a><a href="#products"><span class="dot" style="background:#F2C230"></span><b>ST7103</b>Chemo</a><a href="#products"><span class="dot" style="background:#F2C230"></span><b>ST7400</b>Haz. Drug</a><a href="#products"><span class="dot" style="background:#F08A24"></span><b>ST7206</b>Paralyzing</a><a href="#products"><span class="dot" style="background:#3A9A4A"></span><b>ST6101</b>Belly Button</a><a class="all" href="#products">View all bag port seals →</a></div></details>
+  <details class="dcat"><summary><img src="images/steri-tamp-ST900901_2.jpg" alt=""><span>Vial Seals<small>Sterile · 3 sizes</small></span><i>+</i></summary>
+    <div class="ditems"><a href="#products"><span class="dot" style="background:#D9343A"></span><b>ST2103</b>13mm</a><a href="#products"><span class="dot" style="background:#A9AEB5"></span><b>ST900901</b>20mm</a><a href="#products"><span class="dot" style="background:#2E338F"></span><b>ST1102</b>28mm</a><a class="all" href="#products">View all vial seals →</a></div></details>
+  <details class="dcat"><summary><img src="images/steri-tamp-ST4112_2.jpg" alt=""><span>Syringe Seals<small>Non-sterile · 2 styles</small></span><i>+</i></summary>
+    <div class="ditems"><a href="#products"><span class="dot" style="background:#D9343A"></span><b>ST4103</b>Solid Red</a><a href="#products"><span class="dot" style="background:rgba(217,52,58,.35)"></span><b>ST4112</b>Tamper-Clear</a><a class="all" href="#products">View all syringe seals →</a></div></details>
+  <div class="dlinks"><a href="#nextgen">Next Gen sterile seals <span>→</span></a><a href="#how">Training &amp; Application <span>→</span></a><a href="#order">U.S. Order Info <span>→</span></a><a href="#order">International Distributors <span>→</span></a><a href="#faq">FAQ <span>→</span></a><a href="tel:5615088060">(561) 508-8060 <span>→</span></a></div>
+</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="ring r1"></div><div class="ring r2"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Tamper-evident seals for IV bags, vials &amp; syringes</span>
+      <h1><span class="w"><span>Protection</span></span><span class="w"><span>that</span></span><span class="w"><span>adapts</span></span></h1>
+      <p class="lede">Flexible, cost-effective tamper-evident solutions designed for modern medication handling.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-red" href="#products">View Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#samples">Request Samples</a>
+      </div>
+      <div class="facts">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Gamma-sterilized bag port &amp; vial seals</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Clear OPENED indicator</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>1,000 seals per roll</span>
+      </div>
+    </div>
+    <div class="peel-card rv" id="peel">
+      <div class="peel-top">
+        <div><div class="lbl">Try it · Peel the outer layer</div><div class="item" id="peelItem"><b>ST5112</b> · IV Bag Port Seal, Blue</div></div>
+        <span class="badge" id="peelBadge">Sterile</span>
+      </div>
+      <div class="peel-stage" id="stage">
+        <svg viewBox="0 0 300 520" aria-label="Steri-Tamp seal peel demonstration" role="img">
+          <defs>
+            <clipPath id="shape"><circle cx="150" cy="56" r="44"/><rect x="118" y="80" width="64" height="40"/><rect x="22" y="104" width="256" height="404" rx="26"/></clipPath>
+            <pattern id="opened" width="150" height="54" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><text x="6" y="34" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#ED1C24">OPENED</text></pattern>
+            <clipPath id="peelClip"><rect id="peelRect" x="-20" y="-20" width="340" height="560"/></clipPath>
+            <linearGradient id="curl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>
+          </defs>
+          <g clip-path="url(#shape)">
+            <rect width="300" height="520" fill="#fff"/>
+            <rect width="300" height="520" fill="url(#opened)"/>
+            <g clip-path="url(#peelClip)">
+              <rect id="foil" width="300" height="520" fill="#2E338F"/>
+              <g fill="none" stroke="#fff" stroke-width="2.4"><rect x="80" y="140" width="140" height="36" rx="6"/><rect x="80" y="436" width="140" height="36" rx="6"/></g>
+              <text x="150" y="166" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="20" fill="#fff" letter-spacing="1">STERI-TAMP</text>
+              <text x="150" y="446" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="20" fill="#fff" letter-spacing="1" transform="rotate(180 150 454)">STERI-TAMP</text>
+              <circle cx="150" cy="306" r="44" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 5" opacity=".9"/>
+            </g>
+            <rect id="curlBar" x="0" y="0" width="300" height="26" fill="url(#curl)"/>
+          </g>
+        </svg>
+        <span class="hint" id="hint">↕ Drag up on the seal</span>
+      </div>
+      <div class="swatches" id="swatches" role="group" aria-label="Seal colors"></div>
+      <div class="range"><span>Sealed</span><input type="range" id="peelRange" min="0" max="100" value="0" aria-label="Peel amount"><span>Opened</span></div>
+      <p class="dev-note">Interactive stand-in for the client's dual-layer tamper evidence. Swatches use the seal colors from the Product Descriptions sheet. Web can build this with the same SVG + range input, no library needed.</p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#intro" aria-label="Scroll down"><i></i>Scroll</a>
+</section>
+
+<!-- ================= INTRO ================= -->
+<section class="intro" id="intro">
+  <div class="wrap intro-grid">
+    <div><span class="eyebrow">About Steri-Tamp®</span></div>
+    <div>
+      <p class="statement" id="statement">Steri-Tamp® offers innovative tamper-evident sealing solutions for IV bags, multi-dose vials, syringes, and other healthcare applications. Our sterile IV bag port and vial seals are medical devices designed to support medication handling practices and USP &lt;797&gt; compliance efforts.</p>
+      <div class="intro-sub">
+        <p>Designed with flexibility, durability, and ease of application in mind, our products provide clear visual evidence of tampering while supporting efficient pharmacy workflows.</p>
+        <p>From sterile IV bag port and vial seals to versatile non-sterile syringe seals, Steri-Tamp® provides practical, cost-effective solutions for today's pharmacy environments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq">
+  <span>Gamma-sterilized</span><span>Dual-layer OPENED indication</span><span>Fits a variety of IV bag ports</span><span>1,000 seals per roll</span><span>Complimentary in-service training</span><span>Certificates of Compliance on request</span>
+  <span>Gamma-sterilized</span><span>Dual-layer OPENED indication</span><span>Fits a variety of IV bag ports</span><span>1,000 seals per roll</span><span>Complimentary in-service training</span><span>Certificates of Compliance on request</span>
+</div></div>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Our products</span><h2>Find the right seal for your application</h2></div>
+      <p>Three product categories, each with its own Steri-Tamp® item numbers. Hover an item number to see what it's for.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile rv" href="#">
+        <div class="tile-img"><span class="tag">Sterile</span><img class="main" src="images/steri-tamp-ST5112_2.jpg" alt="Steri-Tamp ST5112 IV bag port seal roll in dispenser"><img class="alt" src="images/steri-tamp-ST5112_4.jpg" alt="" loading="lazy"></div>
+        <div class="tile-body">
+          <h3>IV Bag Port Seals</h3>
+          <p>Flexible, sterile tamper-evident seals designed to accommodate a variety of IV bag port configurations.</p>
+          <div class="items">
+            <span class="it"><span class="dot" style="background:#2E338F"></span>ST5112<span class="tip">Blue · IV bag port seal</span></span>
+            <span class="it"><span class="dot" style="background:#D9343A"></span>ST5103<span class="tip">Red · IV bag port seal</span></span>
+            <span class="it"><span class="dot" style="background:#F2C230"></span>ST7103<span class="tip">Yellow · Chemo</span></span>
+            <span class="it"><span class="dot" style="background:#F2C230"></span>ST7400<span class="tip">Yellow · Hazardous drug</span></span>
+            <span class="it"><span class="dot" style="background:#F08A24"></span>ST7206<span class="tip">Orange · Paralyzing agent</span></span>
+            <span class="it"><span class="dot" style="background:#3A9A4A"></span>ST6101<span class="tip">Green · "Belly button" port</span></span>
+          </div>
+          <span class="link">View Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="tile rv" href="#">
+        <div class="tile-img"><span class="tag">Sterile</span><img class="main" src="images/steri-tamp-ST900901_2.jpg" alt="Steri-Tamp ST900901 vial seal roll in dispenser"><img class="alt" src="images/steri-tamp-ST900901_4.jpg" alt="" loading="lazy"></div>
+        <div class="tile-body">
+          <h3>Vial Seals</h3>
+          <p>Sterile tamper-evident seals designed to support vial closure integrity and pharmacy BUD protocols.</p>
+          <div class="items">
+            <span class="it"><span class="dot" style="background:#D9343A"></span>ST2103<span class="tip">Red · 13mm vials</span></span>
+            <span class="it"><span class="dot" style="background:#A9AEB5"></span>ST900901<span class="tip">Silver · 20mm vials</span></span>
+            <span class="it"><span class="dot" style="background:#2E338F"></span>ST1102<span class="tip">Blue · 28mm vials &amp; bottles</span></span>
+          </div>
+          <span class="link">View Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="tile rv" href="#">
+        <div class="tile-img"><span class="tag ns">Non-sterile</span><img class="main" src="images/steri-tamp-ST4112_2.jpg" alt="Steri-Tamp ST4112 Tamper-Clear syringe seal roll in dispenser"><img class="alt" src="images/steri-tamp-ST4112_3.jpg" alt="" loading="lazy"></div>
+        <div class="tile-body">
+          <h3>Syringe Seals</h3>
+          <p>Durable, versatile non-sterile tamper-evident seals for syringes and other medication containers.</p>
+          <div class="items">
+            <span class="it"><span class="dot" style="background:#D9343A"></span>ST4103<span class="tip">Solid red</span></span>
+            <span class="it"><span class="dot" style="background:rgba(217,52,58,.35)"></span>ST4112<span class="tip">Tamper-Clear · see-through, scannable</span></span>
+          </div>
+          <span class="link">View Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+    </div>
+    <div class="finder rv" id="finder">
+      <strong>What are you sealing?</strong>
+      <div class="opts">
+        <button aria-pressed="true" data-k="bag">IV bag port</button>
+        <button aria-pressed="false" data-k="small">Small vial (1–2 mL)</button>
+        <button aria-pressed="false" data-k="med">Vial 5 mL+</button>
+        <button aria-pressed="false" data-k="tpn">TPN-type bottle</button>
+        <button aria-pressed="false" data-k="syr">Syringe or device</button>
+      </div>
+      <div class="ans" id="finderAns"></div>
+    </div>
+    <p class="dev-note">Tiles use Steri-Tamp® item numbers only (no HCL #s). Images come from the ST5112, ST900901 and ST4112 folders as the brief asks; the second image shows on hover. On mobile the tiles become compact rows so all three fit on one screen. The quick finder uses the vial sizing table from the brief and links into the category pages.</p>
+  </div>
+</section>
+
+<!-- ================= NEXT GEN ================= -->
+<section class="nextgen" id="nextgen">
+  <div class="wrap ng-grid">
+    <div class="ng-copy rv">
+      <span class="eyebrow">Next Gen sterile seals</span>
+      <h2>Meet the next generation of <em style="white-space:nowrap">Steri-Tamp®</em></h2>
+      <div class="ng-year"><b>2025</b>Introduced and rolling out</div>
+      <p>Introduced in 2025, our Next Gen sterile tamper-evident seals feature enhanced materials, improved flexibility, and stronger adhesive technology, delivering our most advanced sterile seals yet.</p>
+      <p>Designed to better accommodate a variety of medication containers and access points, these improvements build on the reliable tamper-evident technology our customers have come to trust.</p>
+      <ul class="ng-list" id="ngList">
+        <li data-i="0"><span class="n">1</span>Enhanced flexibility for improved fit across applications</li>
+        <li data-i="1"><span class="n">2</span>Stronger adhesive technology for improved adhesion</li>
+        <li data-i="2"><span class="n">3</span>Improved durability and performance</li>
+        <li data-i="3"><span class="n">4</span>Smudge-proof, subsurface-printed OPENED indicator</li>
+        <li data-i="4"><span class="n">5</span>Paper-free sterile seal construction</li>
+        <li data-i="5"><span class="n">6</span>Gamma-sterilized</li>
+      </ul>
+      <a class="btn btn-light" href="#">Learn about Next Gen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="ng-quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.5" stroke-dasharray="2 2.4"/></svg>Already in use across pharmacies, the Next Gen improvements have been well received by our customers.</div>
+    </div>
+    <div class="ng-visual rv" id="ngVis">
+      <img src="images/steri-tamp-ST5112_1.jpg" alt="Steri-Tamp ST5112 Next Gen sterile IV bag port seal">
+      <button class="hot" style="left:50%;top:11%" data-i="0" aria-label="Enhanced flexibility">1</button>
+      <button class="hot" style="left:67%;top:41%" data-i="1" aria-label="Stronger adhesive">2</button>
+      <button class="hot" style="left:34%;top:61%" data-i="2" aria-label="Improved durability">3</button>
+      <button class="hot" style="left:50%;top:48%" data-i="3" aria-label="OPENED indicator">4</button>
+      <button class="hot" style="left:63%;top:75%" data-i="4" aria-label="Paper-free construction">5</button>
+      <button class="hot" style="left:41%;top:26%" data-i="5" aria-label="Gamma-sterilized">6</button>
+      <div class="hot-pop" id="hotPop"><b>01</b><span>Enhanced flexibility for improved fit across various applications.</span></div>
+    </div>
+  </div>
+  <div class="wrap"><p class="dev-note">Hotspots and the list are linked: hover or tap either one. Feature copy is from the client brief. The customer-reception line stays short so the section doesn't feel promotional, as she asked.</p></div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Training &amp; application</span><h2>Clear tamper evidence in three steps</h2></div>
+      <a class="link" href="#">Watch application videos &amp; download IFUs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="vis"><img src="images/steri-tamp-ST5112_3.jpg" alt="Seal applied to an IV bag port" loading="lazy" style="object-position:center 88%"></div><span class="k">Step 01</span><h3>Apply</h3><p>Peel a seal from the roll and conform it over the port, vial top, or syringe.</p></div>
+      <div class="step rv"><div class="vis"><img src="images/steri-tamp-ST900901_3.jpg" alt="Sealed vial" loading="lazy"></div><span class="k">Step 02</span><h3>Seal</h3><p>The foil outer layer shows visible evidence of a needle puncture and alerts staff when a drug has been added.</p></div>
+      <div class="step rv"><div class="vis"><span class="opened">OPENED</span></div><span class="k">Step 03</span><h3>Reveal</h3><p>Removing the outer layer leaves a printed OPENED warning, and the seal can't be reapplied.</p></div>
+    </div>
+    <p class="dev-note">Complimentary in-service training (in person or virtual) can be called out on the Training page. Copy is drawn from the Product Descriptions sheet.</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side rv">
+      <span class="eyebrow">FAQ</span>
+      <h2 style="margin-top:12px">Questions customers ask</h2>
+      <p>Sterility, the OPENED indicator, documentation and ordering. Can't find your answer? Our team is happy to help.</p>
+      <a class="btn btn-ghost" href="tel:5615088060">Call (561) 508-8060</a>
+    </div>
+    <div id="faqList">
+      <div class="qa open"><button aria-expanded="true">Are Steri-Tamp® seals sterile?<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5l5 5 5-5"/></svg></i></button><div class="ans"><div><p>Our IV bag port and vial seals are gamma-sterilized. Our syringe seals are non-sterile. Please review the individual product information to confirm the sterility status of each item.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">What does the OPENED indicator mean?<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5l5 5 5-5"/></svg></i></button><div class="ans"><div><p>Our sterile tamper-evident seals feature a dual-layer design that reveals an OPENED indication when the outer foil layer has been removed, providing visible evidence of access or tampering.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Can Steri-Tamp® IV bag seals be used on different bag port types?<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5l5 5 5-5"/></svg></i></button><div class="ans"><div><p>Yes. Our flexible seals are designed to accommodate a variety of IV bag port shapes and configurations. Proper application should be confirmed for the intended port.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">What is different about the Next Gen sterile seals?<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5l5 5 5-5"/></svg></i></button><div class="ans"><div><p>Our Next Gen products feature improved flexibility, enhanced adhesive technology, updated materials, and durable tamper-evident construction.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Can Steri-Tamp® vial seals help support beyond-use dating protocols?<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5l5 5 5-5"/></svg></i></button><div class="ans"><div><p>Our sterile vial seals have been evaluated through container closure integrity studies. Supporting documentation is available for facilities evaluating how Steri-Tamp®'s features and benefits can support your BUD protocols.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Do you offer product samples?<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5l5 5 5-5"/></svg></i></button><div class="ans"><div><p>Yes. Customers can request product samples using the <a href="#samples">Sample Request form</a> located at the bottom of each product page or on our Contact Us page.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">How are Steri-Tamp® products packaged?<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5l5 5 5-5"/></svg></i></button><div class="ans"><div><p>All Steri-Tamp® products are packaged in rolls containing 1,000 individual seals.</p></div></div></div>
+    </div>
+  </div>
+  <div class="wrap"><p class="dev-note">Pale gray background with black text, per her FAQ feedback on the last mockup. The answer opens with a height animation (no white flash). Full FAQ list lives on the FAQ page; these are the top seven.</p></div>
+</section>
+
+<!-- ================= ORDER + SAMPLES ================= -->
+<section class="cta" id="order">
+  <div class="wrap cta-grid">
+    <div class="cta-card order rv">
+      <span class="eyebrow">U.S. order info</span>
+      <h2>Order through the wholesaler you already use</h2>
+      <p>Steri-Tamp® products are available through major pharmaceutical wholesalers and authorized distributors throughout the United States.</p>
+      <div class="whole"><div>McKesson<small>Premier GPO pricing</small></div><div>Cardinal Health<small>Wholesaler</small></div><div>Cencora<small>Wholesaler</small></div></div>
+      <p class="dist">Also available through Health Care Logistics, ISO-MED, Medi-Dose, MEDISCA and other authorized distributors. VA and government buyers can order through our VA FSS contract.</p>
+      <a class="btn btn-ghost" href="#">See U.S. Order Info <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="cta-card samples rv" id="samples">
+      <div class="ring"></div>
+      <span class="eyebrow">Samples</span>
+      <h2>Try Steri-Tamp® in your workflow</h2>
+      <p>Tell us what you're sealing and we'll send samples to your facility.</p>
+      <form class="form" id="sForm">
+        <input type="text" placeholder="Name" aria-label="Name" required>
+        <input type="text" placeholder="Facility" aria-label="Facility" required>
+        <input class="full" type="email" placeholder="Work email" aria-label="Work email" required>
+        <div class="chk"><label><input type="checkbox" checked> Bag port seals</label><label><input type="checkbox"> Vial seals</label><label><input type="checkbox"> Syringe seals</label></div>
+        <button class="btn full" type="submit">Request Samples <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="sent" id="sent">Thanks! (Mockup only. On the live site this sends to the Steri-Tamp team.)</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <img class="f-logo" src="images/steri-tamp-steri-tamp-logo.png" alt="Steri-Tamp®">
+        <p>Flexible, cost-effective tamper-evident solutions designed for modern medication handling.</p>
+        <div class="gsa"><small>VA GSA Contract #</small><b>36F79726D0191</b></div>
+      </div>
+      <div><h4>Products</h4><ul><li><a href="#products">IV Bag Port Seals</a></li><li><a href="#products">Vial Seals</a></li><li><a href="#products">Syringe Seals</a></li><li><a href="#nextgen">Next Gen</a></li><li><a href="#samples">Request Samples</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="#how">Product Training &amp; Application</a></li><li><a href="#how">Instructions for Use</a></li><li><a href="#faq">FAQ</a></li><li><a href="#">Upcoming Events</a></li></ul></div>
+      <div><h4>Ordering &amp; Contact</h4><ul><li><a href="#order">U.S. Order Info</a></li><li><a href="#order">International Distributors</a></li><li><a href="#">Contact Us</a></li><li><a href="tel:5615088060">(561) 508-8060</a></li><li class="sub">Wholesaler inquiries</li></ul></div>
+    </div>
+    <div class="f-bottom">
+      <div class="allied"><span><img src="images/steri-tamp-allied-logo.png" alt="Allied Pharmacy Products"></span>© 2026 Allied Pharmacy Products Inc</div>
+      <nav><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Accessibility</a></nav>
+    </div>
+    <p class="dev-note">VA GSA Contract # sits in the footer on every page (and in the slim top strip on desktop). No street address, per the client. Logo is the new file from her Drive folder, shown white on the dark footer.</p>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Quick actions"><a href="tel:5615088060"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>Call</a><a class="s" href="#samples">Request Samples</a></nav>
+
+<div class="tools" id="tools"><button id="mobBtn">Mobile view</button><button id="noteBtn" aria-pressed="false">Design notes</button></div>
+<div class="phone-modal" id="phoneModal"><div class="phone"><button class="phone-close" id="phoneClose" aria-label="Close mobile view">✕</button><iframe id="phoneFrame" title="Mobile view"></iframe></div></div>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  if(location.search.includes('frame=1')) document.body.classList.add('framed');
+  // header
+  const hdr=$('#hdr'), mbar=$('#mbar');
+  const onScroll=()=>{hdr.classList.toggle('scrolled',scrollY>10);mbar.classList.toggle('show',scrollY>500);statement();};
+  addEventListener('scroll',onScroll,{passive:true});
+  // mega menu (hover + click)
+  $$('[data-mega]').forEach(li=>{const b=li.querySelector('button');let t;
+    const open=v=>{li.classList.toggle('open',v);b.setAttribute('aria-expanded',v)};
+    li.addEventListener('mouseenter',()=>{clearTimeout(t);open(true)});
+    li.addEventListener('mouseleave',()=>{t=setTimeout(()=>open(false),150)});
+    b.addEventListener('click',()=>open(!li.classList.contains('open')));
+    li.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>open(false)));
+  });
+  // drawer
+  const burger=$('.burger');
+  const setMenu=v=>{document.body.classList.toggle('menu-open',v);burger.setAttribute('aria-expanded',v);$('#drawer').setAttribute('aria-hidden',!v)};
+  burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+  $$('#drawer a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  // drawer search filter
+  $('#drawer input').addEventListener('input',e=>{const q=e.target.value.trim().toUpperCase();
+    $$('.dcat').forEach(d=>{let hit=false;d.querySelectorAll('.ditems a:not(.all)').forEach(a=>{const m=!q||a.textContent.toUpperCase().includes(q);a.style.display=m?'':'none';hit=hit||m});d.style.display=hit?'':'none';if(q&&hit)d.open=true;});});
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  $$('.rv').forEach(el=>io.observe(el));
+  // statement word reveal
+  const st=$('#statement');
+  st.innerHTML=st.innerHTML.split(/(\s+)/).map(w=>/\S/.test(w)?'<span class="wd'+(/Steri-Tamp|tamper-evident|USP/.test(w)?' hl':'')+'">'+w+'</span>':w).join('');
+  const words=[...st.querySelectorAll('.wd')];
+  function statement(){const r=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));}
+  // peel demo
+  const seals=[
+    {c:'#2E338F',id:'ST5112',n:'IV Bag Port Seal, Blue',s:'Sterile'},
+    {c:'#D9343A',id:'ST5103',n:'IV Bag Port Seal, Red',s:'Sterile'},
+    {c:'#F2C230',id:'ST7103',n:'Chemo IV Bag Port Seal, Yellow',s:'Sterile'},
+    {c:'#F08A24',id:'ST7206',n:'Paralyzing Agent Seal, Orange',s:'Sterile'},
+    {c:'#3A9A4A',id:'ST6101',n:'Belly Button Bag Seal, Green',s:'Sterile'}];
+  const sw=$('#swatches'), foil=$('#foil'), rect=$('#peelRect'), curl=$('#curlBar'), range=$('#peelRange'), hint=$('#hint');
+  seals.forEach((s,i)=>{const b=document.createElement('button');b.className='sw';b.style.background=s.c;b.setAttribute('aria-pressed',i===0);b.setAttribute('aria-label',s.id+' '+s.n);b.innerHTML='<span class="tip">'+s.id+'</span>';
+    b.onclick=()=>{$$('.sw').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');foil.setAttribute('fill',s.c);$('#peelItem').innerHTML='<b>'+s.id+'</b> · '+s.n;$('#peelBadge').textContent=s.s;};sw.appendChild(b);});
+  function setPeel(v){v=Math.max(0,Math.min(100,v));range.value=v;const y=520*(1-v/100);rect.setAttribute('height',y+20);curl.setAttribute('y',Math.max(-26,y-13));curl.style.opacity=v>0&&v<100?1:0;}
+  range.addEventListener('input',e=>{setPeel(+e.target.value);hint.classList.add('gone')});
+  const stage=$('#stage');let drag=null;
+  stage.addEventListener('pointerdown',e=>{drag={y:e.clientY,v:+range.value};stage.setPointerCapture(e.pointerId);hint.classList.add('gone')});
+  stage.addEventListener('pointermove',e=>{if(!drag)return;const h=stage.getBoundingClientRect().height;setPeel(drag.v+(drag.y-e.clientY)/h*100)});
+  stage.addEventListener('pointerup',()=>drag=null);
+  setPeel(0);
+  // auto demo once
+  let demo=0;const run=()=>{demo+=1.2;const v=demo<60?demo:demo<100?60:Math.max(0,60-(demo-100)*1.5);setPeel(v);if(demo<140&&!drag&&!hint.classList.contains('gone'))requestAnimationFrame(run);};setTimeout(()=>requestAnimationFrame(run),1400);
+  // finder
+  const ans={bag:'<b>IV Bag Port Seals</b>: one flexible seal fits a variety of port configurations. Start with ST5112 (blue) or ST5103 (red); color-coded options for chemo, hazardous drugs and paralyzing agents.',
+    small:'<b>ST2103</b> (13mm, red) or <b>ST6101</b> (green). Confirm fit for your specific vial.',
+    med:'<b>ST900901</b> (20mm, silver), for vials 5 mL or larger. Confirm fit for your specific vial.',
+    tpn:'<b>ST1102</b> (28mm, blue), for large TPN-type bottles.',
+    syr:'<b>ST4103</b> solid red or <b>ST4112</b> Tamper-Clear, which keeps labels and barcodes visible. Both non-sterile.'};
+  const fa=$('#finderAns');fa.innerHTML=ans.bag;
+  $$('#finder button').forEach(b=>b.onclick=()=>{$$('#finder button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');fa.innerHTML=ans[b.dataset.k];});
+  // next gen hotspots
+  const feats=['Enhanced flexibility for improved fit across various applications.','Stronger adhesive technology for improved adhesion.','Improved durability and performance.','Smudge-proof, subsurface-printed OPENED indicator.','Paper-free sterile seal construction.','Gamma-sterilized.'];
+  const setNg=i=>{$$('.hot').forEach(h=>h.classList.toggle('on',+h.dataset.i===i));$$('#ngList li').forEach(l=>l.classList.toggle('on',+l.dataset.i===i));$('#hotPop').innerHTML='<b>0'+(i+1)+'</b><span>'+feats[i]+'</span>';};
+  $$('.hot,#ngList li').forEach(el=>{el.addEventListener('mouseenter',()=>setNg(+el.dataset.i));el.addEventListener('click',()=>setNg(+el.dataset.i));});
+  setNg(0);
+  // FAQ
+  $$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,o=q.classList.contains('open');$$('.qa').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(!o){q.classList.add('open');b.setAttribute('aria-expanded','true')}});
+  // form (mockup)
+  $('#sForm').addEventListener('submit',e=>{e.preventDefault();$('#sent').style.display='block'});
+  // tools
+  $('#noteBtn').onclick=e=>{const on=document.body.classList.toggle('notes');e.target.setAttribute('aria-pressed',on)};
+  $('#mobBtn').onclick=()=>{const f=$('#phoneFrame');if(!f.src)f.src=location.pathname+'?frame=1';$('#phoneModal').classList.add('show')};
+  $('#phoneClose').onclick=()=>$('#phoneModal').classList.remove('show');
+  $('#phoneModal').onclick=e=>{if(e.target.id==='phoneModal')$('#phoneModal').classList.remove('show')};
+  onScroll();
+})();
+</script>
+</body>
+</html>
